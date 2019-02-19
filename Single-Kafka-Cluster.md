@@ -50,7 +50,7 @@ sudo tar zxvf /tmp/cruise-control-ui.tar.gz
 
 ```
 ssh user@cc-host.example.com
-cd /opt/cruise-control/cruise-control-ui/static/
+cd /opt/cruise-control/cruise-control-ui/dist/static/
 cat config.csv
 dev,dev,/kafkacruisecontrol
 ```
