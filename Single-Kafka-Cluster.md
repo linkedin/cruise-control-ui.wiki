@@ -4,7 +4,7 @@ This tutorial is helpful for users who are running a single kafka cluster.
 
 1. Your kafka cluster is up and running (and zookeeper as well)
 2. [Cruise Control](https://github.com/linkedin/cruise-control) is setup correctly and running 
-3. [Cruise Control](https://github.com/linkedin/cruise-control) is configured to listen on port 9090 (any configured port)
+3. [Cruise Control](https://github.com/linkedin/cruise-control) is configured to listen on ip 0.0.0.0 & port 9090 (or any configured port)
 4. [Cruise Control](https://github.com/linkedin/cruise-control) REST API is available under `/kafkacruisecontrol` path (Modern CC has this set in `cruise-control/config/cruisecontrol.properties` with variable `webserver.api.urlprefix`)
 5. Cruise Control UI webapp directory is configured under `./cruise-control-ui/dist` (relative to cruise-control folder). Modern CC has this variable controlled via `webserver.ui.diskpath` property in the `cruise-control/config/cruise-control.properties` file.
 
@@ -61,6 +61,12 @@ NOTE: `/kafkacruisecontrol` is relative to CC which is listening on 0.0.0.0 & po
 
 http://cc-host.example.com:9090/
 
+6. You might want to bounce Cruise Control in case it doesn't recognize the newly deployed code.
+
 ## Few Notes
 
 URL portion in the `config.csv` (third value in CSV row) is relative to the webserver in which the CCFE is deployed. So, please take some extra caution understanding how the URL routing happens.
+
+## Security
+
+When you are deploying Cruise Control on wildcard ip (`0.0.0.0`), please make sure only authorized clients can access the service (by leveraging iptables on linux). Or else any unauthorized user can control your setup.
