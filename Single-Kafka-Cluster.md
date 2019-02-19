@@ -61,7 +61,7 @@ NOTE: `/kafkacruisecontrol` is relative to CC which is listening on 0.0.0.0 & po
 
 http://cc-host.example.com:9090/
 
-6. You might want to bounce Cruise Control in case it doesn't recognize the newly deployed code.
+6. You might want to bounce Cruise Control in case it doesn't recognize the newly deployed CCFE code.
 
 ## Few Notes
 
