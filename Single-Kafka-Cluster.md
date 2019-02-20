@@ -1,5 +1,9 @@
 This tutorial is helpful for users who are running a single kafka cluster and wants to use CCFE
 
+# Goal
+
+By the end of this exercise you will have CCFE (cruise-control-ui) setup inside CC (cruise-control) and accessible via CC (cruise-control) IP Address & Port.
+
 # Assumptions
 
 1. Your kafka cluster is up and running (and zookeeper as well)
