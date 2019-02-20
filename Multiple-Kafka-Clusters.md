@@ -4,6 +4,27 @@ This tutorial is helpful for users who are running multiple kafka clusters and w
 
 By the end of this exercise you will have single CCFE managing all your kafka clusters.
 
+This is how the data flow looks like in this setup
+
+```
+                                                                     +-----------------------+
+                                +-------------+                      |                       |
+                                |             |       +------------->+ cc-1 (10.0.0.1:9090)  |
++----------------+  GET /       |             |       |              |                       |
+|                |              |  nginx (or) |       |              +-----------------------+
+|   User / CCFE  +<------------>+  Apache     |       |
+|                |   CCFE FILES |             |       |              +-----------------------+
++-------+--------+              |  10.0.0.4   |       |              |cc-2 (10.0.0.2:9090)   |
+        ^                       |  port 80    |       +------------->+                       |
+        |                       |             |       |              +-----------------------+
+        |                       |             |       |
+        +---------------------->+             +<------+              +-----------------------+
+      {GET,POST}                |             |       |              |                       |
+      /cc-N/kafkacruisecontrol  +-------------+       +------------->+ cc-3 (10.0.0.3:9090)  |
+                                                   CC REST           +-----------------------+
+                                                   API (/kafkacruisecontrol)
+```
+
 ## Assumptions
 
 1. Zookeeper(s) is/are up and running.
@@ -108,19 +129,19 @@ location /cc-1/kafkacruisecontrol/ {
 }
 
 // 10.0.0.2 is second CC (i.e cc-2.example.com)
-location /cc-1/kafkacruisecontrol/ {
+location /cc-2/kafkacruisecontrol/ {
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_buffering off;
-    proxy_pass http://10.0.0.1:9090/kafkacruisecontrol/;
+    proxy_pass http://10.0.0.2:9090/kafkacruisecontrol/;
 }
 
 // 10.0.0.3 is third CC (i.e cc-3.example.com)
-location /cc-1/kafkacruisecontrol/ {
+location /cc-3/kafkacruisecontrol/ {
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_buffering off;
-    proxy_pass http://10.0.0.1:9090/kafkacruisecontrol/;
+    proxy_pass http://10.0.0.3:9090/kafkacruisecontrol/;
 }
 ```
 
