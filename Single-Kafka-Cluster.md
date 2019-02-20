@@ -1,4 +1,4 @@
-This tutorial is helpful for users who are running a single kafka cluster.
+This tutorial is helpful for users who are running a single kafka cluster and wants to use CCFE
 
 # Assumptions
 
