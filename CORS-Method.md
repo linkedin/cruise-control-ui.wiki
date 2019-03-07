@@ -33,7 +33,7 @@ IMPORTANT: The value of `webserver.http.cors.origin` should match with the locat
 
 ```
 curl -X OPTIONS -v http://cc-1.example.com:9090/kafkacruisecontrol/kafka_cluster_state?json=true
-> Host: nareshv-ld2.linkedin.biz:9090
+> Host: cc-1.example.com:9090
 > User-Agent: curl/7.54.0
 > Accept: */*
 >
