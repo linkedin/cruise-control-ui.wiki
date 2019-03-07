@@ -39,7 +39,7 @@ curl -X OPTIONS -v http://cc-1.example.com:9090/kafkacruisecontrol/kafka_cluster
 >
 < HTTP/1.1 200 OK
 < Date: Thu, 07 Mar 2019 21:59:11 GMT
-< Access-Control-Allow-Origin: http://ccfe.example.com:8090/
+< Access-Control-Allow-Origin: http://cc-host.example.com/
 < Access-Control-Request-Method: OPTIONS,GET,POST
 < Content-Length: 0
 ```
