@@ -111,7 +111,7 @@ region-1,cc-two,/cc-2/kafkacruisecontrol
 region-1,cc-three,/cc-3/kafkacruisecontrol
 ```
 
-NOTE: `/cc-$N/kafkacruisecontrol` is relative to webserver which is listening on 10.0.0.4 & port 80. So all requests made by CCFE will go to `http://10.0.0.4:80/cc-$N/kafkacruisecontrol/` end point(s), depending on which cluster user is looking at, on the CCFE.
+*IMPORTANT:* `/cc-$N/kafkacruisecontrol` is relative to webserver which is listening on 10.0.0.4 & port 80. So all requests made by CCFE will go to `http://10.0.0.4:80/cc-$N/kafkacruisecontrol/` end point(s), depending on which cluster user is looking at, on the CCFE.
 
 5. Webserver specific configuration
 
