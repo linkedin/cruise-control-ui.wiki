@@ -29,6 +29,23 @@ IMPORTANT: The value of `webserver.http.cors.origin` should match with the locat
 
 2. Bounce the CC application
 
+3. Verify that CC is serving the correct headers
+
+```
+curl -X OPTIONS -v http://cc-1.example.com:9090/kafkacruisecontrol/kafka_cluster_state?json=true
+> Host: nareshv-ld2.linkedin.biz:9090
+> User-Agent: curl/7.54.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Date: Thu, 07 Mar 2019 21:59:11 GMT
+< Access-Control-Allow-Origin: http://nareshv-ld2.linkedin.biz:8090/
+< Access-Control-Request-Method: OPTIONS,GET,POST
+< Content-Length: 0
+```
+
+Make sure that response includes the following headers `Access-Control-Allow-Origin` & `Access-Control-Request-Method`
+
 **Cruise Control Frontend Changes**
 
 1. Update the `config.csv` URL portions to be absolute URLs of CC REST API
