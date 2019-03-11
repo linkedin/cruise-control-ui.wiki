@@ -28,12 +28,29 @@ Resolving deltas: 100% (32/32), done.
 ```
 [nareshv@localhost Opensource]$ cd cruise-control-ui/
 [nareshv@localhost cruise-control-ui]$ vi Dockerfile
+FROM node:10
+
+WORKDIR /opt/cruise-control-ui
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 8090
+
+CMD [ "npm", "run", "dev" ]
+
 ```
 
 3. Create `.dockerignore` (if not in repo)
 
 ```
 [nareshv@localhost cruise-control-ui]$ vim .dockerignore
+node_modules
+npm-debug.log
+
 ```
 
 4. Build the image from local source code
