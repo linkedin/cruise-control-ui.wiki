@@ -7,7 +7,7 @@ By the end of this exercise you will have CCFE (cruise-control-ui) setup inside 
 # Assumptions
 
 1. Your kafka cluster is up and running (and zookeeper as well)
-2. [Cruise Control](https://github.com/linkedin/cruise-control) is setup correctly and running 
+2. [Cruise Control](https://github.com/linkedin/cruise-control) is setup correctly and running on host `cc-host.example.com` at path `/opt/cruise-control`
 3. [Cruise Control](https://github.com/linkedin/cruise-control) is configured to listen on ip 0.0.0.0 & port 9090 (or any configured port)
 4. [Cruise Control](https://github.com/linkedin/cruise-control) REST API is available under `/kafkacruisecontrol` path (Modern CC has this set in `cruise-control/config/cruisecontrol.properties` with variable `webserver.api.urlprefix`)
 5. Cruise Control UI webapp directory is configured under `./cruise-control-ui/dist` (relative to cruise-control folder). Modern CC has this variable controlled via `webserver.ui.diskpath` property in the `cruise-control/config/cruise-control.properties` file.
@@ -16,7 +16,7 @@ By the end of this exercise you will have CCFE (cruise-control-ui) setup inside 
 
 1. Download the latest compiled artifacts from https://github.com/linkedin/cruise-control-ui/releases page
 
-This will have the following files once extracted
+This will have the following files once extracted (you don't have to extract now)
 
 ```
 /home/user/Downloads $ tar zxvf cruise-control-ui.tar.gz 
@@ -42,7 +42,7 @@ cruise-control-ui/dist/static/css/app.css.map
 scp cruise-control-ui.tar.gz user@cc-host.example.com:/tmp/
 ```
 
-3. Extract the `cruise-control-ui.tar.gz` inside the cruise-control runtime
+3. Extract the `cruise-control-ui.tar.gz` inside the cruise-control runtime (deployment path)
 
 ```
 ssh user@cc-host.example.com
@@ -50,7 +50,7 @@ cd /opt/cruise-control/
 sudo tar zxvf /tmp/cruise-control-ui.tar.gz
 ```
 
-4. Update the `config.csv` so that webapp can reach the Cruise Control Server
+4. Update the `cruise-control-ui/dist/static/config.csv` so that webapp can reach the Cruise Control Server REST API
 
 ```
 ssh user@cc-host.example.com
