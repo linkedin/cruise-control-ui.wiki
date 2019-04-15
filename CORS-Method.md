@@ -1,5 +1,7 @@
 **Cruise Control Changes**
 
+NOTE: CC support for CORS has been re-added from commit [3347721c3490e77add16faa918f34813f4619233](https://github.com/linkedin/cruise-control/commit/3347721c3490e77add16faa918f34813f4619233) 
+
 CC by default Supports CORS way of accessing its api. Since this method is security sensitive, please make sure you understand consequences of this approach with your Security Team First and then deploy in your environment.
 
 1. Make changes to CC `config/cruisecontrol.properties` file as shown below
@@ -10,9 +12,9 @@ CC by default Supports CORS way of accessing its api. Since this method is secur
 webserver.http.cors.enabled=true
 
 # Value for Access-Control-Allow-Origin
-# (default) webserver.http.cors.origin=http://localhost:8080/
+# (default) webserver.http.cors.origin=http://localhost:8080
 # (really brave users) webserver.http.cors.origin=*
-webserver.http.cors.origin=http://cc-host.example.com/
+webserver.http.cors.origin=http://cc-host.example.com
 
 # Value for Access-Control-Request-Method
 webserver.http.cors.allowmethods=OPTIONS,GET,POST
@@ -22,7 +24,7 @@ webserver.http.cors.allowmethods=OPTIONS,GET,POST
 # User Tasks subsystem and should be explicitly
 # Enabled when CORS mode is used as part of the
 # Admin Interface
-webserver.http.cors.exposeheaders=User-Task-ID
+webserver.http.cors.exposeheaders=User-Task-ID,Content-Type
 ```
 
 IMPORTANT: The value of `webserver.http.cors.origin` should match with the location (protocol, hostname, port, path) on which your CCFE application is deployed or else you will get errors. For the really brave users who have secured their environments, please set it to `*` and any origin server can make requests.
