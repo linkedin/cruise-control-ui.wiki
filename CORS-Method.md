@@ -1,6 +1,10 @@
 **Cruise Control Changes**
 
-NOTE: CC support for CORS has been re-added from commit [3347721c3490e77add16faa918f34813f4619233](https://github.com/linkedin/cruise-control/commit/3347721c3490e77add16faa918f34813f4619233) 
+**NOTE**: _CC support for CORS has been re-added from commit [9c7ad36017421b2a0265c0d1ab024730b7d4e9de](https://github.com/linkedin/cruise-control/commit/9c7ad36017421b2a0265c0d1ab024730b7d4e9de) _
+
+
+Config changes required on CC to use CORS is documented in https://github.com/linkedin/cruise-control-ui/wiki/CORS-Method
+
 
 CC by default Supports CORS way of accessing its api. Since this method is security sensitive, please make sure you understand consequences of this approach with your Security Team First and then deploy in your environment.
 
